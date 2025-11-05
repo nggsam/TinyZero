@@ -18,7 +18,7 @@ import functools
 
 from verl import DataProto
 import torch
-from verl.utils.reward_score import gsm8k, math, multiply, countdown, countdown_withnoise
+from verl.utils.reward_score import gsm8k, math, multiply, countdown, countdown_withnoise, mmlu
 from verl.trainer.ppo.ray_trainer import RayPPOTrainer
 
 
@@ -48,6 +48,8 @@ def _select_rm_score_fn(data_source, **kwargs):
         return multiply.compute_score
     elif "countdown" in data_source:
         return countdown.compute_score
+    elif "mmlu" in data_source:
+        return mmlu.compute_score
     else:
         raise NotImplementedError
 
